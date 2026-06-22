@@ -123,6 +123,14 @@
 
         .btn-account:hover { background: var(--primary); }
 
+        .btn-account .bi-chevron-down {
+            transition: transform 0.2s ease;
+        }
+
+        .account-dropdown.open .btn-account .bi-chevron-down {
+            transform: rotate(180deg);
+        }
+
         .account-dropdown { position: relative; }
 
         .account-dropdown-menu {
@@ -143,7 +151,7 @@
             overflow: hidden;
         }
 
-        .account-dropdown:hover .account-dropdown-menu { display: block; }
+        .account-dropdown.open .account-dropdown-menu { display: block; }
 
         .account-dropdown-menu a {
             display: flex;
@@ -400,6 +408,217 @@
 
         .footer-bottom div a:hover { color: var(--primary); }
 
+        /* ─── AUTH PAGES ────────────────────────────────── */
+        .auth-page {
+            min-height: calc(100vh - 90px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1rem;
+        }
+
+        .auth-card {
+            background: var(--cream-light);
+            border: 1px solid rgba(123,107,53,0.15);
+            border-radius: 16px;
+            box-shadow: 0 8px 40px rgba(44,36,22,0.08);
+            padding: 2.8rem 2.4rem;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .auth-brand {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 2px;
+            margin-bottom: 1.6rem;
+        }
+
+        .auth-brand .brand-w   { font-size: 2.8rem; line-height: 1; }
+        .auth-brand .brand-rest { font-size: 1.3rem; letter-spacing: 4px; }
+
+        .auth-title {
+            font-family: 'IM Fell English', serif;
+            font-size: 1.7rem;
+            color: var(--dark);
+            text-align: center;
+            margin: 0 0 0.4rem;
+        }
+
+        .auth-sub {
+            font-size: 0.875rem;
+            color: var(--muted);
+            text-align: center;
+            margin: 0 0 1.8rem;
+        }
+
+        .auth-alert {
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .auth-alert--error   { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+        .auth-alert--success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+        .btn-google {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: white;
+            border: 1.5px solid #dadce0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #3c4043;
+            text-decoration: none;
+            transition: box-shadow 0.2s, border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-google:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+            border-color: #bbb;
+            color: #3c4043;
+            text-decoration: none;
+        }
+
+        .google-icon { width: 20px; height: 20px; flex-shrink: 0; }
+
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin: 1.4rem 0;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: rgba(123,107,53,0.18);
+        }
+
+        .auth-form { display: flex; flex-direction: column; gap: 1.1rem; }
+
+        .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input {
+            padding: 0.65rem 0.9rem;
+            border: 1.5px solid rgba(123,107,53,0.25);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: 'Lato', sans-serif;
+            background: white;
+            color: var(--dark);
+            transition: border-color 0.2s, box-shadow 0.2s;
+            width: 100%;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(196,168,64,0.15);
+        }
+
+        .form-group input.is-invalid { border-color: #dc2626; }
+
+        .field-error { font-size: 0.78rem; color: #dc2626; }
+
+        .label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .forgot-link {
+            font-size: 0.8rem;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .forgot-link:hover { color: var(--primary); }
+
+        .input-password-wrap { position: relative; }
+
+        .input-password-wrap input { padding-right: 2.8rem; }
+
+        .toggle-pw {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--muted);
+            font-size: 1rem;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .toggle-pw:hover { color: var(--gold); }
+
+        .form-check-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--dark);
+        }
+
+        .form-check-row input[type="checkbox"] { accent-color: var(--gold); width: 15px; height: 15px; }
+
+        .btn-submit {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--gold);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: 'Lato', sans-serif;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 0.4rem;
+        }
+
+        .btn-submit:hover { background: var(--primary); }
+
+        .auth-footer-text {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--muted);
+            margin: 1.4rem 0 0;
+        }
+
+        .auth-footer-text a {
+            color: var(--gold);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .auth-footer-text a:hover { color: var(--primary); }
+
         /* ─── RESPONSIVE ────────────────────────────────── */
         @media (max-width: 991px) {
             .navbar-inner { padding: 0.4rem 1.2rem; }
@@ -414,5 +633,23 @@
 
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const accountDropdown = document.querySelector('.account-dropdown');
+        const accountBtn      = document.querySelector('.btn-account');
+
+        accountBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            accountDropdown.classList.toggle('open');
+        });
+
+        document.addEventListener('click', function () {
+            accountDropdown.classList.remove('open');
+        });
+
+        document.querySelector('.account-dropdown-menu').addEventListener('click', function (e) {
+            e.stopPropagation();
+        });
+    </script>
 </body>
 </html>

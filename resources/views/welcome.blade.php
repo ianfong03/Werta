@@ -9,3 +9,4 @@
     @include('partials.features')
     @include('partials.footer')
 @endsection
+
