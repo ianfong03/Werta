@@ -10,7 +10,7 @@
         <ul class="nav-links">
             <li><a href="#">Home</a></li>
             <li><a href="#">Counselors</a></li>
-            <li><a href="#">Assessments</a></li>
+            <li><a href="{{ url('/assessment') }}">Assessments</a></li>
             <li><a href="#">Articles</a></li>
             <li><a href="#">Guidance Center</a></li>
             <li><a href="#">About</a></li>
