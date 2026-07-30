@@ -17,6 +17,11 @@
         </ul>
 
         <div class="nav-actions">
+            <div class="lang-switch">
+                <a href="{{ route('lang.switch', 'en') }}" class="{{ app()->getLocale() === 'en' ? 'is-active' : '' }}">EN</a>
+                <span>|</span>
+                <a href="{{ route('lang.switch', 'ms') }}" class="{{ app()->getLocale() === 'ms' ? 'is-active' : '' }}">BM</a>
+            </div>
             <div class="account-dropdown">
                 <button class="btn-account">
                     <i class="bi bi-person-circle"></i> Account <i class="bi bi-chevron-down" style="font-size:0.7rem;"></i>

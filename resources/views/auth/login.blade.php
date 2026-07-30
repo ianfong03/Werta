@@ -11,8 +11,8 @@
             <span class="brand-w">W</span><span class="brand-rest">ERTA</span>
         </div>
 
-        <h1 class="auth-title">Welcome back</h1>
-        <p class="auth-sub">Sign in to continue your wellbeing journey.</p>
+        <h1 class="auth-title">{{ __('auth.login_title') }}</h1>
+        <p class="auth-sub">{{ __('auth.login_sub') }}</p>
 
         {{-- Alerts --}}
         @if(session('error'))
@@ -34,17 +34,17 @@
                 <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
                 <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
             </svg>
-            Continue with Google
+            {{ __('auth.continue_google') }}
         </a>
 
-        <div class="auth-divider"><span>or sign in with email</span></div>
+        <div class="auth-divider"><span>{{ __('auth.or_login_email') }}</span></div>
 
         {{-- Email form --}}
         <form action="{{ route('login.post') }}" method="POST" class="auth-form">
             @csrf
 
             <div class="form-group">
-                <label for="email">Email address</label>
+                <label for="email">{{ __('auth.email') }}</label>
                 <input
                     type="email"
                     id="email"
@@ -62,8 +62,8 @@
 
             <div class="form-group">
                 <div class="label-row">
-                    <label for="password">Password</label>
-                    <a href="#" class="forgot-link">Forgot password?</a>
+                    <label for="password">{{ __('auth.password') }}</label>
+                    <a href="#" class="forgot-link">{{ __('auth.forgot_password') }}</a>
                 </div>
                 <div class="input-password-wrap">
                     <input
@@ -86,15 +86,15 @@
 
             <div class="form-check-row">
                 <input type="checkbox" id="remember" name="remember">
-                <label for="remember">Keep me signed in</label>
+                <label for="remember">{{ __('auth.remember_me') }}</label>
             </div>
 
-            <button type="submit" class="btn-submit">Sign In</button>
+            <button type="submit" class="btn-submit">{{ __('auth.sign_in') }}</button>
         </form>
 
         <p class="auth-footer-text">
-            Don't have an account?
-            <a href="{{ route('register') }}">Create one</a>
+            {{ __('auth.no_account') }}
+            <a href="{{ route('register') }}">{{ __('auth.create_one_link') }}</a>
         </p>
     </div>
 </div>

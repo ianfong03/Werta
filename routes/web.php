@@ -1,11 +1,12 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->middleware('profile.complete');
 
 // Auth — guests only
 Route::middleware('guest')->group(function () {
@@ -18,6 +19,20 @@ Route::middleware('guest')->group(function () {
 // Google OAuth
 Route::get('/auth/google',          [AuthController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
+
+// Complete profile — role selection + PDPA consent for social sign-ups
+Route::middleware('auth')->group(function () {
+    Route::get('/complete-profile',  [ProfileController::class, 'showComplete'])->name('profile.complete');
+    Route::post('/complete-profile', [ProfileController::class, 'complete'])->name('profile.complete.post');
+});
+
+// Language switch
+Route::get('/lang/{locale}', function (string $locale) {
+    if (in_array($locale, ['en', 'ms'], true)) {
+        session(['locale' => $locale]);
+    }
+    return redirect()->back();
+})->name('lang.switch');
 
 // Logout
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

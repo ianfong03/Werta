@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
@@ -40,15 +41,19 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $validated = $request->validate([
-            'name'     => ['required', 'string', 'max:255'],
-            'email'    => ['required', 'email', 'unique:users,email'],
-            'password' => ['required', 'min:8', 'confirmed'],
+            'name'         => ['required', 'string', 'max:255'],
+            'email'        => ['required', 'email', 'unique:users,email'],
+            'password'     => ['required', 'min:8', 'confirmed'],
+            'role'         => ['required', Rule::in(User::REGISTRABLE_ROLES)],
+            'pdpa_consent' => ['accepted'],
         ]);
 
         $user = User::create([
-            'name'     => $validated['name'],
-            'email'    => $validated['email'],
-            'password' => Hash::make($validated['password']),
+            'name'            => $validated['name'],
+            'email'           => $validated['email'],
+            'password'        => Hash::make($validated['password']),
+            'role'            => $validated['role'],
+            'pdpa_consent_at' => now(),
         ]);
 
         Auth::login($user);
@@ -79,6 +84,10 @@ class AuthController extends Controller
         );
 
         Auth::login($user, true);
+
+        if (is_null($user->role) || is_null($user->pdpa_consent_at)) {
+            return redirect()->route('profile.complete');
+        }
 
         return redirect('/')->with('success', 'Welcome, ' . $user->name . '!');
     }

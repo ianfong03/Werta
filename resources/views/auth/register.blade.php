@@ -11,8 +11,8 @@
             <span class="brand-w">W</span><span class="brand-rest">ERTA</span>
         </div>
 
-        <h1 class="auth-title">Create your account</h1>
-        <p class="auth-sub">Begin your mental wellbeing journey today.</p>
+        <h1 class="auth-title">{{ __('auth.register_title') }}</h1>
+        <p class="auth-sub">{{ __('auth.register_sub') }}</p>
 
         {{-- Alerts --}}
         @if(session('error'))
@@ -29,23 +29,23 @@
                 <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/>
                 <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
             </svg>
-            Continue with Google
+            {{ __('auth.continue_google') }}
         </a>
 
-        <div class="auth-divider"><span>or register with email</span></div>
+        <div class="auth-divider"><span>{{ __('auth.or_register_email') }}</span></div>
 
         {{-- Register form --}}
         <form action="{{ route('register.post') }}" method="POST" class="auth-form">
             @csrf
 
             <div class="form-group">
-                <label for="name">Full name</label>
+                <label for="name">{{ __('auth.full_name') }}</label>
                 <input
                     type="text"
                     id="name"
                     name="name"
                     value="{{ old('name') }}"
-                    placeholder="Your full name"
+                    placeholder="{{ __('auth.full_name_placeholder') }}"
                     required
                     autocomplete="name"
                     class="{{ $errors->has('name') ? 'is-invalid' : '' }}"
@@ -56,7 +56,7 @@
             </div>
 
             <div class="form-group">
-                <label for="email">Email address</label>
+                <label for="email">{{ __('auth.email') }}</label>
                 <input
                     type="email"
                     id="email"
@@ -73,13 +73,13 @@
             </div>
 
             <div class="form-group">
-                <label for="password">Password</label>
+                <label for="password">{{ __('auth.password') }}</label>
                 <div class="input-password-wrap">
                     <input
                         type="password"
                         id="password"
                         name="password"
-                        placeholder="Min. 8 characters"
+                        placeholder="{{ __('auth.password_min') }}"
                         required
                         autocomplete="new-password"
                         class="{{ $errors->has('password') ? 'is-invalid' : '' }}"
@@ -94,13 +94,13 @@
             </div>
 
             <div class="form-group">
-                <label for="password_confirmation">Confirm password</label>
+                <label for="password_confirmation">{{ __('auth.confirm_password') }}</label>
                 <div class="input-password-wrap">
                     <input
                         type="password"
                         id="password_confirmation"
                         name="password_confirmation"
-                        placeholder="Re-enter your password"
+                        placeholder="{{ __('auth.confirm_password_placeholder') }}"
                         required
                         autocomplete="new-password"
                     >
@@ -110,12 +110,16 @@
                 </div>
             </div>
 
-            <button type="submit" class="btn-submit">Create Account</button>
+            @include('partials.role-select')
+
+            @include('partials.pdpa-consent')
+
+            <button type="submit" class="btn-submit">{{ __('auth.create_account') }}</button>
         </form>
 
         <p class="auth-footer-text">
-            Already have an account?
-            <a href="{{ route('login') }}">Sign in</a>
+            {{ __('auth.has_account') }}
+            <a href="{{ route('login') }}">{{ __('auth.sign_in_link') }}</a>
         </p>
     </div>
 </div>

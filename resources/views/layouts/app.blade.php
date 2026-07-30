@@ -133,6 +133,20 @@
             transform: rotate(180deg);
         }
 
+        .lang-switch {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+        .lang-switch a { color: var(--muted); text-decoration: none; }
+        .lang-switch a:hover { color: var(--primary); }
+        .lang-switch a.is-active { color: var(--gold); }
+        .lang-switch span { color: rgba(123,107,53,0.3); }
+
         .account-dropdown { position: relative; }
 
         .account-dropdown-menu {
@@ -588,6 +602,62 @@
         }
 
         .form-check-row input[type="checkbox"] { accent-color: var(--gold); width: 15px; height: 15px; }
+
+        .form-check-row--pdpa { align-items: flex-start; }
+        .form-check-row--pdpa input[type="checkbox"] { margin-top: 3px; flex-shrink: 0; }
+        .form-check-row--pdpa label { line-height: 1.5; }
+        .form-check-row--pdpa a { color: var(--gold); font-weight: 600; text-decoration: none; }
+        .form-check-row--pdpa a:hover { color: var(--primary); }
+
+        .role-select {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.7rem;
+        }
+
+        .role-option {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            padding: 0.75rem 0.9rem;
+            border: 1.5px solid rgba(123,107,53,0.25);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            position: relative;
+        }
+
+        .role-option input[type="radio"] {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.9rem;
+            accent-color: var(--gold);
+        }
+
+        .role-option.is-checked {
+            border-color: var(--gold);
+            background: rgba(196,168,64,0.08);
+        }
+
+        .role-option-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .role-option-title i { color: var(--gold); }
+
+        .role-option-desc {
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        @media (max-width: 480px) {
+            .role-select { grid-template-columns: 1fr; }
+        }
 
         .btn-submit {
             width: 100%;
