@@ -74,14 +74,23 @@ class AuthController extends Controller
             return redirect()->route('login')->with('error', 'Google sign-in failed. Please try again.');
         }
 
-        $user = User::updateOrCreate(
-            ['google_id' => $googleUser->getId()],
-            [
+        $user = User::where('google_id', $googleUser->getId())->first()
+            ?? User::where('email', $googleUser->getEmail())->first();
+
+        if ($user) {
+            $user->update([
+                'google_id'         => $googleUser->getId(),
+                'name'              => $googleUser->getName(),
+                'email_verified_at' => $user->email_verified_at ?? now(),
+            ]);
+        } else {
+            $user = User::create([
+                'google_id'         => $googleUser->getId(),
                 'name'              => $googleUser->getName(),
                 'email'             => $googleUser->getEmail(),
                 'email_verified_at' => now(),
-            ]
-        );
+            ]);
+        }
 
         Auth::login($user, true);
 
